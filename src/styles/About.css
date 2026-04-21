@@ -1,0 +1,194 @@
+.about-wrap {
+  margin-bottom: 0;
+}
+
+.about-section {
+  margin-bottom: 3.5rem;
+}
+
+.up-to-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.up-to-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.up-to-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.up-to-item-inner {
+  display: flex;
+  gap: 1rem 1.15rem;
+  align-items: flex-start;
+}
+
+.up-to-logo {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.up-to-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.up-to-logo-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--muted-bg), color-mix(in srgb, var(--border) 70%, var(--bg)));
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.65rem;
+  line-height: 1.1;
+  text-align: center;
+  padding: 4px;
+  letter-spacing: -0.02em;
+}
+
+.up-to-logo-fallback-text {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.up-to-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.up-to-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+}
+
+.up-to-org {
+  font-weight: 600;
+  color: var(--fg);
+  font-size: 0.92rem;
+}
+
+.up-to-role {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.up-to-bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.up-to-bullets li {
+  margin-bottom: 0.35rem;
+}
+
+.up-to-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.education-block {
+  font-size: 0.88rem;
+}
+
+.education-block-inner {
+  display: flex;
+  gap: 1rem 1.15rem;
+  align-items: flex-start;
+}
+
+.education-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-logo {
+  margin-top: 0.15rem;
+}
+
+.education-school {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.education-meta {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.education-degree {
+  margin: 0 0 0.75rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.education-details {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.education-details li {
+  margin-bottom: 0.35rem;
+}
+
+.skills-compact {
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.skills-row {
+  margin: 0 0 0.85rem;
+  display: grid;
+  grid-template-columns: minmax(10.5rem, 12rem) 1fr;
+  gap: 0.5rem 1rem;
+  align-items: start;
+}
+
+.skills-cat {
+  color: var(--muted);
+}
+
+.skills-items {
+  color: var(--fg);
+}
+
+@media (max-width: 520px) {
+  .skills-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .skills-cat {
+    font-weight: 600;
+    color: var(--fg);
+  }
+}

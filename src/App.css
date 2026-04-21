@@ -1,0 +1,111 @@
+:root,
+html[data-theme='light'] {
+  --bg: #f0f9e8;
+  --fg: #1a2e14;
+  --muted: #4d5c46;
+  --muted-bg: rgba(63, 98, 18, 0.09);
+  --border: #c9e8a0;
+  --accent: #3f6212;
+  --header-h: 3.25rem;
+  --content-max: 72rem;
+  --prose-max: 40rem;
+  --pad-x: 1.25rem;
+  --card-bg: #f7fef2;
+  --card-shadow: 0 4px 6px rgba(31, 77, 17, 0.08);
+  --card-shadow-hover: 0 12px 24px rgba(31, 77, 17, 0.14);
+  --project-accent: #4d7c0f;
+  --project-accent-hover: #3f6212;
+  --project-btn-text: #ffffff;
+  --project-github-bg: #1a2e12;
+  --project-github-hover: #243818;
+  --palette-backdrop: rgba(26, 46, 18, 0.4);
+  --palette-shadow: 0 16px 48px rgba(31, 77, 17, 0.18);
+  --app-bg-gradient: radial-gradient(
+    ellipse 120% 70% at 50% -15%,
+    rgba(132, 204, 22, 0.22),
+    transparent 52%
+  );
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f160c;
+  --fg: #ecfccb;
+  --muted: #98a882;
+  --muted-bg: rgba(190, 242, 100, 0.1);
+  --border: #2a3d22;
+  --accent: #bef264;
+  --card-bg: #161f12;
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.58);
+  --project-accent: #84cc16;
+  --project-accent-hover: #65a30d;
+  --project-btn-text: #14532d;
+  --project-github-bg: #ecfccb;
+  --project-github-hover: #d9f99d;
+  --palette-backdrop: rgba(8, 12, 6, 0.65);
+  --palette-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --app-bg-gradient: radial-gradient(
+    ellipse 120% 70% at 50% -15%,
+    rgba(132, 204, 22, 0.12),
+    transparent 50%
+  );
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image: var(--app-bg-gradient);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 2.5rem) var(--pad-x) 4rem;
+}
+
+/* Keep narrative sections readable on wide layout */
+.about-wrap,
+.hero,
+#contact.contact {
+  max-width: var(--prose-max);
+}
+
+section {
+  padding: 0;
+  margin-bottom: 3.5rem;
+}
+
+.section-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+  color: var(--fg);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 520px) {
+  main {
+    padding-top: calc(var(--header-h) + 1.75rem);
+  }
+}
