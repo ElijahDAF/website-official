@@ -20,11 +20,6 @@ html[data-theme='light'] {
   --project-github-hover: #243818;
   --palette-backdrop: rgba(26, 46, 18, 0.4);
   --palette-shadow: 0 16px 48px rgba(31, 77, 17, 0.18);
-  --app-bg-gradient: radial-gradient(
-    ellipse 120% 70% at 50% -15%,
-    rgba(132, 204, 22, 0.22),
-    transparent 52%
-  );
 }
 
 html[data-theme='dark'] {
@@ -45,11 +40,6 @@ html[data-theme='dark'] {
   --project-github-hover: #d9f99d;
   --palette-backdrop: rgba(8, 12, 6, 0.65);
   --palette-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
-  --app-bg-gradient: radial-gradient(
-    ellipse 120% 70% at 50% -15%,
-    rgba(132, 204, 22, 0.12),
-    transparent 50%
-  );
 }
 
 .app {
@@ -57,7 +47,6 @@ html[data-theme='dark'] {
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
-  background-image: var(--app-bg-gradient);
 }
 
 main {

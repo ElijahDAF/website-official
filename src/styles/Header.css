@@ -22,12 +22,19 @@
 }
 
 .header-brand {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--fg);
   white-space: nowrap;
   letter-spacing: -0.02em;
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
 }
 
 .header-brand:hover {
