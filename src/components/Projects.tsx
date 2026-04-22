@@ -14,6 +14,8 @@ type Project = {
   githubLink?: string
   videoLink?: string
   videoLabel?: string
+  /** Default 'youtube' (red). Use 'accent' for other hosts (e.g. Drive). */
+  videoLinkVariant?: 'youtube' | 'accent'
 }
 
 const LINE_SLOTH_REPORT =
@@ -38,6 +40,22 @@ function ProjectCardImage({ src }: { src: string }) {
 const Projects = () => {
   const projects: Project[] = [
     {
+      title: 'Everly',
+      subtitle: 'GenAI Genesis',
+      bullets: [
+        'Architected a real-time voice pipeline by integrating the VAPI Web SDK with Anthropic Claude and ElevenLabs, enabling natural, low-latency AI conversations via in-browser audio and outbound telephony.',
+        'Engineered an automated insight engine using asynchronous webhook processing to parse unstructured conversation transcripts, detecting health flags, sentiment shifts, and medication adherence status.',
+        'Developed a dynamic personalization system with Next.js and Supabase to inject elder-specific metadata into LLM prompts for long-term context across sessions.'
+      ],
+      technologies: ['Next.js', 'Supabase', 'VAPI', 'Claude', 'ElevenLabs', 'TypeScript'],
+      image: '/images/projects/everly.png',
+      liveLink: 'https://everly-ai.vercel.app/',
+      liveLabel: 'Live Site',
+      videoLink: 'https://youtu.be/cgwziiyZDKI?si=VCYBnwJ2U3_ZaL-J',
+      videoLabel: 'YouTube',
+      githubLink: 'https://github.com/everlyai/everly'
+    },
+    {
       title: 'Line Sloth',
       subtitle: '1st Place — Nexans Innovation Design Contest ($30,000)',
       bullets: [
@@ -56,6 +74,9 @@ const Projects = () => {
         'Developed a real-time object detection system using OpenCV and YOLOv3 to interpret street signs.'
       ],
       technologies: ['Flask', 'React', 'TypeScript', 'NumPy', 'PyTorch', 'OpenCV', 'YOLOv3'],
+      videoLink: 'https://drive.google.com/file/d/1-2ALhFawbLCdg8kyPrQcVJu9xHMgsZDe/view',
+      videoLabel: 'Video',
+      videoLinkVariant: 'accent',
       githubLink: 'https://github.com/Jay0496/StreetSense'
     },
     {
@@ -70,7 +91,7 @@ const Projects = () => {
       githubLink: 'https://github.com/shelesteven/MyOnCall'
     },
     {
-      title: 'Single Cycle MIPS Processor',
+      title: 'MIPS Single Cycle Processor',
       bullets: [
         'Designed and implemented a single-cycle MIPS processor in VHDL, supporting R-type, I-type, and memory operations.',
         'Optimized data path and control unit, verifying functionality through testbenches and waveform analysis of 30+ test cases.'
@@ -106,22 +127,6 @@ const Projects = () => {
       ],
       technologies: ['Python', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
       githubLink: 'https://github.com/ElijahDAF/Quize'
-    },
-    {
-      title: 'Everly',
-      subtitle: 'GenAI Genesis',
-      bullets: [
-        'Architected a real-time voice pipeline by integrating the VAPI Web SDK with Anthropic Claude and ElevenLabs, enabling natural, low-latency AI conversations via in-browser audio and outbound telephony.',
-        'Engineered an automated insight engine using asynchronous webhook processing to parse unstructured conversation transcripts, detecting health flags, sentiment shifts, and medication adherence status.',
-        'Developed a dynamic personalization system with Next.js and Supabase to inject elder-specific metadata into LLM prompts for long-term context across sessions.'
-      ],
-      technologies: ['Next.js', 'Supabase', 'VAPI', 'Claude', 'ElevenLabs', 'TypeScript'],
-      image: '/images/projects/everly.png',
-      liveLink: 'https://everly-ai.vercel.app/',
-      liveLabel: 'Live Site',
-      videoLink: 'https://youtu.be/cgwziiyZDKI?si=VCYBnwJ2U3_ZaL-J',
-      videoLabel: 'YouTube',
-      githubLink: 'https://github.com/everlyai/everly'
     }
   ]
 
@@ -172,11 +177,18 @@ const Projects = () => {
                       {project.videoLink ? (
                         <a
                           href={project.videoLink}
-                          className="project-link project-link-youtube"
+                          className={
+                            project.videoLinkVariant === 'accent'
+                              ? 'project-link'
+                              : 'project-link project-link-youtube'
+                          }
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <span className="project-link-label">{project.videoLabel ?? 'YouTube'}</span>
+                          <span className="project-link-label">
+                            {project.videoLabel ??
+                              (project.videoLinkVariant === 'accent' ? 'Video' : 'YouTube')}
+                          </span>
                         </a>
                       ) : null}
                       {project.githubLink ? (
