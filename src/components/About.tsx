@@ -2,14 +2,14 @@ import '../styles/About.css'
 import ExperienceLogo from './ExperienceLogo'
 
 /**
- * Place logo files in `public/experience/` (see filenames below).
+ * Logos live in `public/images/experience/` (served at `/images/experience/...`).
  * If a file is missing, initials are shown until you add the asset.
  */
 const experienceLogos = {
-  juice: '/experience/juice-inc.png',
-  ieee: '/experience/ieee.png',
-  guelphengsoc: '/experience/guelphengsoc.jpg',
-  uofg: '/experience/uofg.png'
+  juice: '/images/experience/juice-inc.jpg',
+  ieee: '/images/experience/ieee.png',
+  guelphengsoc: '/images/experience/guelphengsoc.jpg',
+  uofg: '/images/experience/uofg.png'
 } as const
 
 const About = () => {

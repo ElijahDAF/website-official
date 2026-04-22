@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import '../styles/Projects.css'
 import { GITHUB_URL } from '../site'
 import { IconGitHub } from './icons'
@@ -17,6 +18,22 @@ type Project = {
 
 const LINE_SLOTH_REPORT =
   'https://drive.google.com/file/d/1g-mXCPLpTPqDv77_aDQuUWsFo7lO-rz4/view?usp=sharing'
+
+function ProjectCardImage({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return <div className="project-image-placeholder" aria-hidden />
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  )
+}
 
 const Projects = () => {
   const projects: Project[] = [
@@ -99,7 +116,7 @@ const Projects = () => {
         'Developed a dynamic personalization system with Next.js and Supabase to inject elder-specific metadata into LLM prompts for long-term context across sessions.'
       ],
       technologies: ['Next.js', 'Supabase', 'VAPI', 'Claude', 'ElevenLabs', 'TypeScript'],
-      image: '/Screen 2026-04-21 161658.png',
+      image: '/images/projects/everly.png',
       liveLink: 'https://everly-ai.vercel.app/',
       liveLabel: 'Live Site',
       videoLink: 'https://youtu.be/cgwziiyZDKI?si=VCYBnwJ2U3_ZaL-J',
@@ -115,16 +132,12 @@ const Projects = () => {
         <div className="projects-grid">
           {projects.map((project, index) => {
             const hasLinks = Boolean(project.liveLink || project.githubLink || project.videoLink)
-            const imgSrc = project.image
-              ? project.image.includes(' ')
-                ? encodeURI(project.image)
-                : project.image
-              : null
+            const imgSrc = project.image ?? null
             return (
               <article key={index} className="project-card">
                 <div className="project-image">
                   {imgSrc ? (
-                    <img src={imgSrc} alt="" />
+                    <ProjectCardImage src={imgSrc} />
                   ) : (
                     <div className="project-image-placeholder" aria-hidden />
                   )}
