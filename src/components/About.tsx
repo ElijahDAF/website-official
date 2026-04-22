@@ -50,8 +50,8 @@ const About = () => {
 
   const experience = [
     {
-      year: 'January 2026 – Present',
-      title: 'Developer Co-op',
+      period: 'Jan 2026 – April 2026',
+      title: 'Developer',
       company: 'Juice Inc. · Guelph, ON',
       logo: experienceLogos.juice,
       logoAlt: 'Juice Inc.',
@@ -63,7 +63,7 @@ const About = () => {
       ]
     },
     {
-      year: 'October 2024 – Present',
+      period: 'May 2025 – Present',
       title: 'Co-Chair',
       company: 'Institute of Electrical and Electronics Engineers (IEEE) · Guelph, ON',
       logo: experienceLogos.ieee,
@@ -75,7 +75,7 @@ const About = () => {
       ]
     },
     {
-      year: 'October 2025 – December 2025',
+      period: 'Oct 2025 – Dec 2025',
       title: 'IT Coordinator',
       company: 'Guelph Engineering Society · Guelph, ON',
       logo: experienceLogos.guelphengsoc,
@@ -86,8 +86,9 @@ const About = () => {
       ]
     },
     {
-      year: 'September 2025 – December 2025',
-      title: 'Teaching Assistant – Introductory Programming for Engineers (ENGG 1410)',
+      period: 'Sep 2025 – Dec 2025',
+      title: 'TA',
+      subtitle: 'Introductory Programming for Engineers (ENGG 1410)',
       company: 'College of Engineering · Guelph, ON',
       logo: experienceLogos.uofg,
       logoAlt: 'University of Guelph',
@@ -112,27 +113,36 @@ const About = () => {
     <div className="about-wrap">
       <section id="experiences" className="about-section">
         <h2 className="section-label">Experiences</h2>
-        <ul className="up-to-list">
+        <ul className="experience-timeline">
           {experience.map((exp, index) => (
-            <li key={index} className="up-to-item">
-              <div className="up-to-item-inner">
-                <div className="up-to-logo">
-                  <ExperienceLogo
-                    src={exp.logo}
-                    alt={exp.logoAlt}
-                    fallback={exp.logoFallback}
-                  />
-                </div>
-                <div className="up-to-body">
-                  <div className="up-to-head">
-                    <span className="up-to-org">{exp.company}</span>
-                    <span className="up-to-role">{exp.title}</span>
+            <li key={index} className="experience-timeline-item">
+              <div className="experience-timeline-marker" aria-hidden />
+              <div className="experience-timeline-body">
+                <p className="experience-timeline-period">{exp.period}</p>
+                <div className="up-to-item-inner">
+                  <div className="up-to-logo">
+                    <ExperienceLogo
+                      src={exp.logo}
+                      alt={exp.logoAlt}
+                      fallback={exp.logoFallback}
+                    />
                   </div>
-                  <ul className="up-to-bullets">
-                    {exp.description.map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
+                  <div className="up-to-body">
+                    <div className="up-to-head">
+                      <span className="up-to-org">{exp.company}</span>
+                      <span className="up-to-role">
+                        {exp.title}
+                        {exp.subtitle ? (
+                          <span className="up-to-role-detail"> · {exp.subtitle}</span>
+                        ) : null}
+                      </span>
+                    </div>
+                    <ul className="up-to-bullets">
+                      {exp.description.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </li>

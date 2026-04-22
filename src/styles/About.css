@@ -6,22 +6,80 @@
   margin-bottom: 3.5rem;
 }
 
-.up-to-list {
+.experience-timeline {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 0.15rem;
 }
 
-.up-to-item {
-  margin-bottom: 2rem;
+.experience-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.65rem 1fr;
+  gap: 0 1rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
+  margin: 0;
 }
 
-.up-to-item:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
+.experience-timeline-item:last-child {
   padding-bottom: 0;
+}
+
+.experience-timeline-item:last-child .experience-timeline-marker::after {
+  display: none;
+}
+
+.experience-timeline-marker {
+  position: relative;
+  width: 0.65rem;
+  justify-self: center;
+  align-self: stretch;
+}
+
+.experience-timeline-marker::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.experience-timeline-marker::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1.05rem;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--border);
+  z-index: 0;
+}
+
+.experience-timeline-body {
+  min-width: 0;
+  padding-bottom: 0.15rem;
+}
+
+.experience-timeline-period {
+  margin: 0 0 0.65rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.up-to-role-detail {
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .up-to-item-inner {
